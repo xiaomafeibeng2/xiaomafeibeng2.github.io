@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="小马的窗">
+  <rect width="64" height="64" rx="14" fill="#1f9d7f"/>
+  <rect x="15" y="15" width="34" height="34" rx="3" fill="none" stroke="#faf7f2" stroke-width="3.4"/>
+  <line x1="32" y1="15" x2="32" y2="49" stroke="#faf7f2" stroke-width="3.4"/>
+  <line x1="15" y1="32" x2="49" y2="32" stroke="#faf7f2" stroke-width="3.4"/>
+</svg>

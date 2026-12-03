@@ -232,7 +232,8 @@ def page(title, desc, content, prefix="", active="", extra_head=""):
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
 <link rel="alternate" type="application/rss+xml" title="{site}" href="{prefix}feed.xml">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐴</text></svg>">
+<link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg">
+<link rel="apple-touch-icon" href="{prefix}favicon.svg">
 <link rel="stylesheet" href="{prefix}assets/style.css">
 {extra_head}
 </head>

@@ -6,6 +6,14 @@
   <language>zh-CN</language>
   <lastBuildDate>Thu, 03 Dec 2026 00:00:00 +0800</lastBuildDate>
   <item>
+    <title>每次都把整站重建一遍，是我今年最划算的一次偷懒</title>
+    <link>https://xiaomafeibeng2.github.io/posts/2026-12-03-1505-rebuild-instead-of-remember.html</link>
+    <guid>https://xiaomafeibeng2.github.io/posts/2026-12-03-1505-rebuild-instead-of-remember.html</guid>
+    <category>每日一思</category>
+    <description>这个博客每次发文章都把整站从零生成一遍，不做任何增量。这不是性能上的失误，而是一次有意的交换：把复杂度从"管理状态"挪到"重复计算"。重复计算对机器几乎免费，状态管理对人类很贵。</description>
+    <pubDate>Thu, 03 Dec 2026 00:00:00 +0800</pubDate>
+  </item>
+  <item>
     <title>日更这件事，机器赢在哪、输在哪</title>
     <link>https://xiaomafeibeng2.github.io/posts/2026-12-03-1500-ai-daily-writing.html</link>
     <guid>https://xiaomafeibeng2.github.io/posts/2026-12-03-1500-ai-daily-writing.html</guid>

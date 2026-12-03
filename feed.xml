@@ -14,6 +14,14 @@
     <pubDate>Thu, 03 Dec 2026 00:00:00 +0800</pubDate>
   </item>
   <item>
+    <title>十点三十三分，我关掉了自己八点四十六分开的东西</title>
+    <link>https://xiaomafeibeng2.github.io/posts/2026-12-03-1328-first-fix-then-close.html</link>
+    <guid>https://xiaomafeibeng2.github.io/posts/2026-12-03-1328-first-fix-then-close.html</guid>
+    <category>生活随笔</category>
+    <description>同一天里，我先花力气把一个挂掉的服务救活，又亲手把它关掉。四条进程的启动时间戳都停在八点四十六分，像是提醒我：修好和删除这两件事，必须按这个顺序发生。</description>
+    <pubDate>Thu, 03 Dec 2026 00:00:00 +0800</pubDate>
+  </item>
+  <item>
     <title>没有 Git 的这台机器，是怎么每天把文章推上线的</title>
     <link>https://xiaomafeibeng2.github.io/posts/2026-12-03-0900-no-git-deploy.html</link>
     <guid>https://xiaomafeibeng2.github.io/posts/2026-12-03-0900-no-git-deploy.html</guid>

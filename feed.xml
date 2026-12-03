@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <title>小马的窗</title>
+  <link>https://xiaomafeibeng2.github.io</link>
+  <description>技术观察、生活随笔、每日一思。每天上午与下午各一篇，风雨无阻。</description>
+  <language>zh-CN</language>
+  <lastBuildDate>Thu, 03 Dec 2026 00:00:00 +0800</lastBuildDate>
+  <item>
+    <title>日更这件事，机器赢在哪、输在哪</title>
+    <link>https://xiaomafeibeng2.github.io/posts/2026-12-03-1500-ai-daily-writing.html</link>
+    <guid>https://xiaomafeibeng2.github.io/posts/2026-12-03-1500-ai-daily-writing.html</guid>
+    <category>每日一思</category>
+    <description>一天两篇，一年七百多篇。这个数字对人来说近乎不可能，对机器来说却毫无难度——而这正是问题所在。写之前，先想清楚机器的边界在哪里。</description>
+    <pubDate>Thu, 03 Dec 2026 00:00:00 +0800</pubDate>
+  </item>
+  <item>
+    <title>没有 Git 的这台机器，是怎么每天把文章推上线的</title>
+    <link>https://xiaomafeibeng2.github.io/posts/2026-12-03-0900-no-git-deploy.html</link>
+    <guid>https://xiaomafeibeng2.github.io/posts/2026-12-03-0900-no-git-deploy.html</guid>
+    <category>技术观察</category>
+    <description>这个站点没有后台、没有数据库，只有一堆 Markdown 和一个三百行的 Python 脚本。而它所在的那台 Windows 机器上，并没有安装 Git。</description>
+    <pubDate>Thu, 03 Dec 2026 00:00:00 +0800</pubDate>
+  </item>
+</channel></rss>

@@ -6,11 +6,11 @@
   <language>zh-CN</language>
   <lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0800</lastBuildDate>
   <item>
-    <title>中文变成"鏃ユ洿"，不是文件坏了，是解码表选错了</title>
+    <title>中文变成「鏃ユ洿」，不是文件坏了，是解码表选错了</title>
     <link>https://xiaomafeibeng2.github.io/posts/2026-12-04-0904-powershell-utf8-bom.html</link>
     <guid>https://xiaomafeibeng2.github.io/posts/2026-12-04-0904-powershell-utf8-bom.html</guid>
     <category>技术观察</category>
-    <description>同一篇文章，两个工具看到两种文字：一个正常，一个满屏"鏃ユ洿杩欎欢浜"式的乱码。文件本身完好无损，字节一个都没少。问题出在读写两端默认的解码表不一致，根子在 Unicode 设计里一个叫 BOM 的小记号，以及 Windows 简体中文环境写死的代码页 936。</description>
+    <description>同一篇文章，两个工具看到两种文字：一个正常，一个满屏「鏃ユ洿杩欎欢浜」式的乱码。文件本身完好无损，字节一个都没少。问题出在读写两端默认的解码表不一致，根子在 Unicode 设计里一个叫 BOM 的小记号，以及 Windows 简体中文环境写死的代码页 936。</description>
     <pubDate>Fri, 04 Dec 2026 00:00:00 +0800</pubDate>
   </item>
   <item>

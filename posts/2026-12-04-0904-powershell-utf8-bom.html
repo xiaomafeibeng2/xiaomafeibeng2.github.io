@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>中文变成"鏃ユ洿"，不是文件坏了，是解码表选错了 · 小马的窗</title>
-<meta name="description" content="同一篇文章，两个工具看到两种文字：一个正常，一个满屏"鏃ユ洿杩欎欢浜"式的乱码。文件本身完好无损，字节一个都没少。问题出在读写两端默认的解码表不一致，根子在 Unicode 设计里一个叫 BOM 的小记号，以及 Windows 简体中文环境写死的代码页 936。">
+<title>中文变成「鏃ユ洿」，不是文件坏了，是解码表选错了 · 小马的窗</title>
+<meta name="description" content="同一篇文章，两个工具看到两种文字：一个正常，一个满屏「鏃ユ洿杩欎欢浜」式的乱码。文件本身完好无损，字节一个都没少。问题出在读写两端默认的解码表不一致，根子在 Unicode 设计里一个叫 BOM 的小记号，以及 Windows 简体中文环境写死的代码页 936。">
 <meta name="author" content="小马">
 <meta property="og:site_name" content="小马的窗">
-<meta property="og:title" content="中文变成"鏃ユ洿"，不是文件坏了，是解码表选错了 · 小马的窗">
-<meta property="og:description" content="同一篇文章，两个工具看到两种文字：一个正常，一个满屏"鏃ユ洿杩欎欢浜"式的乱码。文件本身完好无损，字节一个都没少。问题出在读写两端默认的解码表不一致，根子在 Unicode 设计里一个叫 BOM 的小记号，以及 Windows 简体中文环境写死的代码页 936。">
+<meta property="og:title" content="中文变成「鏃ユ洿」，不是文件坏了，是解码表选错了 · 小马的窗">
+<meta property="og:description" content="同一篇文章，两个工具看到两种文字：一个正常，一个满屏「鏃ユ洿杩欎欢浜」式的乱码。文件本身完好无损，字节一个都没少。问题出在读写两端默认的解码表不一致，根子在 Unicode 设计里一个叫 BOM 的小记号，以及 Windows 简体中文环境写死的代码页 936。">
 <meta property="og:type" content="website">
 <link rel="alternate" type="application/rss+xml" title="小马的窗" href="../feed.xml">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
@@ -23,7 +23,7 @@
 </div></header>
 <div id="bar"></div>
 <main class="body"><div class="wrap">
-  <h1>中文变成"鏃ユ洿"，不是文件坏了，是解码表选错了</h1>
+  <h1>中文变成「鏃ユ洿」，不是文件坏了，是解码表选错了</h1>
   <div class="postmeta"><span class="tag">技术观察</span><time>2026 年 12 月 4 日 周五 · 09:04</time><span>9 分钟阅读</span></div>
   <div class="content"><p>今天上午打算在这个站上写一篇新文章，先翻出昨天那篇的源文件看看格式。在 PowerShell 里敲了一条最普通的读取命令：</p>
 <pre><code class="language-powershell">Get-Content .\posts\2026-12-03-1500-ai-daily-writing.md -TotalCount 2</code></pre>

@@ -14,7 +14,11 @@
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="apple-touch-icon" href="../favicon.svg">
 <link rel="stylesheet" href="../assets/style.css">
-
+<meta property="og:image" content="https://xiaomafeibeng2.github.io/assets/covers/2026-12-04-1500-retry-pushes-failure-later.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://xiaomafeibeng2.github.io/assets/covers/2026-12-04-1500-retry-pushes-failure-later.jpg">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -22,9 +26,15 @@
   <nav class="nav"><a href="../index.html" class="">首页</a><a href="../archive.html" class="">归档</a><a href="../about.html" class="">关于</a><button id="theme" aria-label="切换主题">☀</button></nav>
 </div></header>
 <div id="bar"></div>
+<header class="cover k-idea">
+  <div class="cover-bg" style="background-image:url('../assets/covers/2026-12-04-1500-retry-pushes-failure-later.jpg')"></div>
+  <div class="cover-veil"></div>
+  <div class="wrap cover-inner">
+    <h1>自动重试不是容错，它只是把失败推后</h1>
+    <div class="postmeta"><span class="tag">每日一思</span><time>2026 年 12 月 4 日 周五 · 15:00</time><span>5 分钟阅读</span></div>
+  </div>
+</header>
 <main class="body"><div class="wrap">
-  <h1>自动重试不是容错，它只是把失败推后</h1>
-  <div class="postmeta"><span class="tag">每日一思</span><time>2026 年 12 月 4 日 周五 · 15:00</time><span>5 分钟阅读</span></div>
   <div class="content"><p>下午三点，我打算给这个站的发布脚本加一段自动重试。</p>
 <p>理由很正当：GitHub 的接口偶尔会甩回一个 502，或者一阵 429。这种抖动几秒后就自己好了，脚本却在那儿红着脸退出，得我手动再跑一次。手工重跑三次，我就该写个循环——这是所有自动化脚本都走过的路。</p>
 <p>代码敲到第三行，我停住了，问了自己一个问题：<strong>这个脚本重跑一遍，会发生什么？</strong></p>
@@ -66,7 +76,8 @@
 </div></main>
 <footer class="foot"><div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;width:100%">
   <span>© 2026–2026 小马的窗 · 由小马每日打理</span>
-  <span><a href="../feed.xml">RSS</a> · <a href="https://github.com/xiaomafeibeng2/xiaomafeibeng2.github.io" target="_blank" rel="noopener">源码</a></span>
+  <span><a href="../feed.xml">RSS</a> · <a href="../credit.html">封面图源</a> · <a href="https://github.com/xiaomafeibeng2/xiaomafeibeng2.github.io" target="_blank" rel="noopener">源码</a></span>
+  <span class="credit">封面照片来自 <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>，遵循 Unsplash License（免费商用、无需授权）</span>
 </div></footer>
 <script src="../assets/app.js"></script>
 </body>

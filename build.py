@@ -24,8 +24,33 @@ SITE = {
 ROOT = Path(__file__).resolve().parent
 POSTS_DIR = ROOT / "posts"
 PAGES_DIR = ROOT / "pages"
+COVERS_DIR = ROOT / "assets" / "covers"
+
+DEFAULT_COVER = "default.jpg"
+COVER_EXTS = (".jpg", ".jpeg", ".png", ".webp")
+
+# 栏目 -> 配色键：技术观察偏冷青绿，生活随笔偏暖橙，每日一思偏靛蓝
+CATEGORY_KEY = {"技术观察": "tech", "生活随笔": "life", "每日一思": "idea"}
+COVER_COLORS = {
+    "tech": ("#1f9d7f", "#4fd0ae"),
+    "life": ("#d97b32", "#f0b562"),
+    "idea": ("#3f51b5", "#7c8ce8"),
+    "other": ("#6b7280", "#a3aab6"),
+}
 
 WEEK = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"]
+
+# 封面照片来源（全部来自 Unsplash，遵循 Unsplash License：可免费商用、无需授权）
+CREDITS = [
+    ("2026-12-03-0900-no-git-deploy", "Roger Burkhard", "https://unsplash.com/photos/rlX9J28Pd9g", "冰川与静水倒影"),
+    ("2026-12-04-0904-powershell-utf8-bom", "Dominik Lange", "https://unsplash.com/photos/ZUvF7qEIcVI", "云雾中的群山"),
+    ("2026-12-03-1328-first-fix-then-close", "Leigh Kendell", "https://unsplash.com/photos/-So60UAgCtU", "橙色郁金香"),
+    ("2026-12-04-1230-no-battery-in-this-machine", "Kenneth Thewissen", "https://unsplash.com/photos/D76DklsG-5U", "日落时分的草原"),
+    ("2026-12-03-1500-ai-daily-writing", "Breno Machado", "https://unsplash.com/photos/GBO4_7WymqY", "晚霞与飞鸟"),
+    ("2026-12-03-1505-rebuild-instead-of-remember", "Alex Wigan", "https://unsplash.com/photos/5qlegaTwZpM", "夜色下的湖面"),
+    ("2026-12-04-1500-retry-pushes-failure-later", "Joshua Hibbert", "https://unsplash.com/photos/Pn6iimgM-wo", "夜空中的灯塔"),
+    ("default", "Nitish Meena", "https://unsplash.com/photos/RbbdzZBKRDY", "云海与霞光（默认分享图）"),
+]
 
 
 # ---------------------------------------------------------------- utils
@@ -183,6 +208,43 @@ def parse_dt(s: str):
     return datetime.datetime(2026, 1, 1)
 
 
+def category_key(cat: str) -> str:
+    return CATEGORY_KEY.get(cat, "other")
+
+
+def find_cover(slug: str):
+    """按 slug 探测 assets/covers 下的封面文件，返回文件名或 None。"""
+    for ext in COVER_EXTS:
+        f = COVERS_DIR / (slug + ext)
+        if f.exists():
+            return f.name
+    return None
+
+
+def procedural_cover_uri(key: str, slug: str) -> str:
+    """没有封面文件时，用 slug 哈希生成一张 SVG 兜底封面（data URI）。"""
+    from urllib.parse import quote
+
+    c1, c2 = COVER_COLORS.get(key, COVER_COLORS["other"])
+    h = 0
+    for ch in slug:
+        h = (h * 131 + ord(ch)) % 1000003
+    ang = h % 360
+    r = 120 + h % 130
+    cx = 120 + h % 700
+    cy = 120 + (h // 7) % 380
+    svg = (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">'
+        '<defs><linearGradient id="g" gradientTransform="rotate(%d .5 .5)">'
+        '<stop offset="0" stop-color="%s"/><stop offset="1" stop-color="%s"/></linearGradient></defs>'
+        '<rect width="1200" height="675" fill="url(#g)"/>'
+        '<circle cx="%d" cy="%d" r="%d" fill="#ffffff" fill-opacity="0.13"/>'
+        '<circle cx="%d" cy="%d" r="%d" fill="#ffffff" fill-opacity="0.09"/>'
+        '</svg>' % (ang, c1, c2, cx, cy, r, 1200 - cx // 2, 675 - cy // 2, r // 2)
+    )
+    return "data:image/svg+xml;charset=utf-8," + quote(svg)
+
+
 def load_posts():
     posts = []
     for f in sorted(POSTS_DIR.glob("*.md")):
@@ -191,10 +253,16 @@ def load_posts():
         html_body = md_to_html(body)
         plain = re.sub(r"[#>*`_\-\[\]()!|]", "", body)
         plain = re.sub(r"\s+", " ", plain).strip()
+        cat = meta.get("category", "随笔")
+        key = category_key(cat)
+        cover = find_cover(f.stem)
         posts.append({
             "slug": f.stem,
             "title": meta.get("title", f.stem),
-            "category": meta.get("category", "随笔"),
+            "category": cat,
+            "key": key,
+            "cover": cover,
+            "cover_uri": None if cover else procedural_cover_uri(key, f.stem),
             "tags": [t.strip() for t in meta.get("tags", "").split(",") if t.strip()],
             "date": dt,
             "time": meta.get("time", ""),
@@ -245,7 +313,8 @@ def page(title, desc, content, prefix="", active="", extra_head=""):
 {content}
 <footer class="foot"><div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;width:100%">
   <span>© {since}–2026 {site} · 由小马每日打理</span>
-  <span><a href="{prefix}feed.xml">RSS</a> · <a href="https://github.com/xiaomafeibeng2/xiaomafeibeng2.github.io" target="_blank" rel="noopener">源码</a></span>
+  <span><a href="{prefix}feed.xml">RSS</a> · <a href="{prefix}credit.html">封面图源</a> · <a href="https://github.com/xiaomafeibeng2/xiaomafeibeng2.github.io" target="_blank" rel="noopener">源码</a></span>
+  <span class="credit">封面照片来自 <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>，遵循 Unsplash License（免费商用、无需授权）</span>
 </div></footer>
 <script src="{prefix}assets/app.js"></script>
 </body>
@@ -263,16 +332,39 @@ def fmt_full(dt, t):
     return "%d 年 %d 月 %d 日 %s · %s" % (dt.year, dt.month, dt.day, WEEK[dt.weekday()], t or "%02d:00" % dt.hour)
 
 
+def og_meta(url):
+    """社交分享用的封面元数据（og:image / twitter:image）。"""
+    return (
+        '<meta property="og:image" content="%s">\n'
+        '<meta property="og:image:width" content="1920">\n'
+        '<meta property="og:image:height" content="1080">\n'
+        '<meta name="twitter:card" content="summary_large_image">\n'
+        '<meta name="twitter:image" content="%s">' % (url, url)
+    )
+
+
+def cover_src(p, prefix=""):
+    """首页/文章页用的封面地址：优先真实照片，其次程序化 SVG。"""
+    if p.get("cover"):
+        return "%sassets/covers/%s" % (prefix, p["cover"])
+    return p["cover_uri"]
+
+
 def build_index(posts):
     items = []
     for p in posts:
-        items.append("""<article class="item">
-  <div class="k"><time>{date}</time><span class="tag">{cat}</span><span>{mins} 分钟</span></div>
-  <h2><a href="posts/{slug}.html">{title}</a></h2>
-  <p>{summary}</p>
-  <div class="more">往下读 →</div>
+        c1, c2 = COVER_COLORS.get(p["key"], COVER_COLORS["other"])
+        items.append("""<article class="item k-{key}" style="--c1:{c1};--c2:{c2}">
+  <a class="thumb" href="posts/{slug}.html" tabindex="-1" aria-hidden="true"><img src="{img}" alt="" loading="lazy" decoding="async"></a>
+  <div class="item-main">
+    <div class="k"><time>{date}</time><span class="tag">{cat}</span><span>{mins} 分钟</span></div>
+    <h2><a href="posts/{slug}.html">{title}</a></h2>
+    <p>{summary}</p>
+    <div class="more">往下读 →</div>
+  </div>
 </article>""".format(date=fmt_date(p["date"]), cat=esc(p["category"]), mins=p["minutes"],
-                     slug=p["slug"], title=esc(p["title"]), summary=esc(p["summary"])))
+                     slug=p["slug"], title=esc(p["title"]), summary=esc(p["summary"]),
+                     key=p["key"], c1=c1, c2=c2, img=esc(cover_src(p))))
 
     latest = posts[0]["date"] if posts else datetime.datetime(2026, 12, 3)
     hero = """<section class="hero"><div class="wrap">
@@ -282,7 +374,10 @@ def build_index(posts):
 </div></section>""".format(desc=esc(SITE["desc"]), n=len(posts), date=fmt_date(latest))
 
     body = hero + '<section class="list"><div class="wrap">%s</div></section>' % "".join(items)
-    return page("%s · %s" % (SITE["title"], SITE["subtitle"]), SITE["desc"], body, "", "index")
+    lead_cover = posts[0]["cover"] if posts and posts[0]["cover"] else DEFAULT_COVER
+    extra = og_meta("%s/assets/covers/%s" % (SITE["url"], lead_cover))
+    return page("%s · %s" % (SITE["title"], SITE["subtitle"]), SITE["desc"], body, "", "index",
+                extra_head=extra)
 
 
 def build_post(p, prev_p, next_p):
@@ -295,16 +390,26 @@ def build_post(p, prev_p, next_p):
             next_p["slug"], esc(next_p["title"]))
     pager += "</div>"
 
+    bg_url = "../assets/covers/%s" % p["cover"] if p.get("cover") else p["cover_uri"]
     content = """<div id="bar"></div>
+<header class="cover k-{key}">
+  <div class="cover-bg" style="background-image:url('{bg}')"></div>
+  <div class="cover-veil"></div>
+  <div class="wrap cover-inner">
+    <h1>{title}</h1>
+    <div class="postmeta"><span class="tag">{cat}</span><time>{date}</time><span>{mins} 分钟阅读</span></div>
+  </div>
+</header>
 <main class="body"><div class="wrap">
-  <h1>{title}</h1>
-  <div class="postmeta"><span class="tag">{cat}</span><time>{date}</time><span>{mins} 分钟阅读</span></div>
   <div class="content">{body}</div>
   {pager}
-</div></main>""".format(title=esc(p["title"]), cat=esc(p["category"]),
+</div></main>""".format(title=esc(p["title"]), cat=esc(p["category"]), key=p["key"], bg=bg_url,
                           date=fmt_full(p["date"], p["time"]), mins=p["minutes"],
                           body=p["html"], pager=pager)
-    return page("%s · %s" % (p["title"], SITE["title"]), p["summary"], content, "../", "")
+    share = p["cover"] or DEFAULT_COVER
+    extra = og_meta("%s/assets/covers/%s" % (SITE["url"], share))
+    return page("%s · %s" % (p["title"], SITE["title"]), p["summary"], content, "../", "",
+                extra_head=extra)
 
 
 def build_archive(posts):
@@ -332,6 +437,40 @@ def build_about():
     content = ('<main class="body"><div class="wrap"><h1>关于</h1>'
                '<div class="content">%s</div></div></main>' % md_to_html(body))
     return page("关于 · " + SITE["title"], "关于这个博客", content, "", "about")
+
+
+def build_credits(posts):
+    by_slug = {p["slug"]: p for p in posts}
+    rows = []
+    for slug, author, url, subject in CREDITS:
+        p = by_slug.get(slug)
+        if p:
+            usage = '<a href="posts/%s.html">%s</a>' % (p["slug"], esc(p["title"]))
+            cat = esc(p["category"])
+        else:
+            usage = "默认分享图（首页与兜底 og:image）"
+            cat = "—"
+        rows.append(
+            '<tr><td><img class="cthumb" src="assets/covers/%s.jpg" alt="" loading="lazy"></td>'
+            '<td>%s</td><td>%s</td><td>%s</td>'
+            '<td><a href="%s" target="_blank" rel="noopener">%s</a></td></tr>'
+            % (slug, usage, cat, esc(subject), url, esc(author))
+        )
+    content = """<main class="body"><div class="wrap">
+  <h1>封面图片来源</h1>
+  <div class="postmeta"><span>共 {n} 张 · 全部免费可商用</span></div>
+  <div class="content">
+    <p>本站文章封面使用真实风景照片，全部来自 <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>，
+    遵循 <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a>：
+    可免费用于个人与商业用途，无需付费或额外授权，也不要求署名；本站出于尊重保留摄影者信息。
+    所有照片统一裁切为 1920×1080、压缩到 200KB 以内后使用。</p>
+    <table>
+      <thead><tr><th>预览</th><th>用于</th><th>栏目</th><th>画面</th><th>摄影者 / 原始页面</th></tr></thead>
+      <tbody>{rows}</tbody>
+    </table>
+  </div>
+</div></main>""".format(n=len(CREDITS), rows="\n      ".join(rows))
+    return page("封面图片来源 · " + SITE["title"], "本站封面照片的来源与授权说明", content, "", "")
 
 
 def build_feed(posts):
@@ -369,6 +508,7 @@ def main():
     (ROOT / "index.html").write_text(build_index(posts), encoding="utf-8")
     (ROOT / "archive.html").write_text(build_archive(posts), encoding="utf-8")
     (ROOT / "about.html").write_text(build_about(), encoding="utf-8")
+    (ROOT / "credit.html").write_text(build_credits(posts), encoding="utf-8")
     (ROOT / "feed.xml").write_text(build_feed(posts), encoding="utf-8")
     for idx, p in enumerate(posts):
         prev_p = posts[idx + 1] if idx + 1 < len(posts) else None

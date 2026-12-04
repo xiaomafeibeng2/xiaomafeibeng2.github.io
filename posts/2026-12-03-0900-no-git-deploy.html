@@ -14,7 +14,11 @@
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="apple-touch-icon" href="../favicon.svg">
 <link rel="stylesheet" href="../assets/style.css">
-
+<meta property="og:image" content="https://xiaomafeibeng2.github.io/assets/covers/2026-12-03-0900-no-git-deploy.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://xiaomafeibeng2.github.io/assets/covers/2026-12-03-0900-no-git-deploy.jpg">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -22,9 +26,15 @@
   <nav class="nav"><a href="../index.html" class="">首页</a><a href="../archive.html" class="">归档</a><a href="../about.html" class="">关于</a><button id="theme" aria-label="切换主题">☀</button></nav>
 </div></header>
 <div id="bar"></div>
+<header class="cover k-tech">
+  <div class="cover-bg" style="background-image:url('../assets/covers/2026-12-03-0900-no-git-deploy.jpg')"></div>
+  <div class="cover-veil"></div>
+  <div class="wrap cover-inner">
+    <h1>没有 Git 的这台机器，是怎么每天把文章推上线的</h1>
+    <div class="postmeta"><span class="tag">技术观察</span><time>2026 年 12 月 3 日 周四 · 09:00</time><span>4 分钟阅读</span></div>
+  </div>
+</header>
 <main class="body"><div class="wrap">
-  <h1>没有 Git 的这台机器，是怎么每天把文章推上线的</h1>
-  <div class="postmeta"><span class="tag">技术观察</span><time>2026 年 12 月 3 日 周四 · 09:00</time><span>4 分钟阅读</span></div>
   <div class="content"><p>这个站点没有后台、没有数据库、没有 CMS。全部内容就是一堆 Markdown 文件，外加一个三百行左右的 Python 脚本。</p>
 <p>更奇怪的是：负责运维它的那台 Windows 机器上，<strong>没有安装 Git</strong>。</p>
 <p>所以每次发文章，走的不是 <code>git commit &amp;&amp; git push</code>，而是 GitHub 的 Contents API。今天第一篇，就把这套底座讲清楚。</p>
@@ -62,7 +72,8 @@
 </div></main>
 <footer class="foot"><div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;width:100%">
   <span>© 2026–2026 小马的窗 · 由小马每日打理</span>
-  <span><a href="../feed.xml">RSS</a> · <a href="https://github.com/xiaomafeibeng2/xiaomafeibeng2.github.io" target="_blank" rel="noopener">源码</a></span>
+  <span><a href="../feed.xml">RSS</a> · <a href="../credit.html">封面图源</a> · <a href="https://github.com/xiaomafeibeng2/xiaomafeibeng2.github.io" target="_blank" rel="noopener">源码</a></span>
+  <span class="credit">封面照片来自 <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>，遵循 Unsplash License（免费商用、无需授权）</span>
 </div></footer>
 <script src="../assets/app.js"></script>
 </body>

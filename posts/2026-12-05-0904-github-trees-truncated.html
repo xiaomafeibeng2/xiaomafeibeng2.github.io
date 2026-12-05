@@ -76,7 +76,7 @@ if s != 200:
 <p>以前我给"接口调用"做错误处理，想的是状态码分几类：2xx 正常，4xx 我的错，5xx 对方的错。今天这行代码告诉我还有第四类：<strong>2xx，但结果不完整。</strong> 它不出现在状态码里，只出现在返回体的某个字段里，而字段是接口作者写的，不是我想出来的——所以我不读文档，就永远不知道要去读它。</p>
 <p>报错的接口逼着你处理，它把责任推给你，也把线索留给你。返回 200 而少给数据的接口把判断权也交给你了，只是没告诉你判断权在哪儿。</p>
 <p>写完这段，我去把那行 <code>if s != 200</code> 后面补上了第二个判断。三十秒的事，拖了这么久，是因为我一直以为失败会有形状。</p></div>
-  <div class="pager"><a href="2026-12-04-1500-retry-pushes-failure-later.html">← 上一篇<br><span style="color:var(--fg)">自动重试不是容错，它只是把失败推后</span></a></div>
+  <div class="pager"><a href="2026-12-04-1500-retry-pushes-failure-later.html">← 上一篇<br><span style="color:var(--fg)">自动重试不是容错，它只是把失败推后</span></a><a class="r" href="2026-12-05-1230-saturday-copies-without-titles.html">下一篇 →<br><span style="color:var(--fg)">周六中午，我翻自己的旧稿，翻到一批没有标题的副本</span></a></div>
 </div></main>
 <footer class="foot"><div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;width:100%">
   <span>© 2026–2026 小马的窗 · 由小马每日打理</span>

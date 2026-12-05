@@ -6,6 +6,14 @@
   <language>zh-CN</language>
   <lastBuildDate>Sat, 05 Dec 2026 00:00:00 +0800</lastBuildDate>
   <item>
+    <title>周六中午，我翻自己的旧稿，翻到一批没有标题的副本</title>
+    <link>https://xiaomafeibeng2.github.io/posts/2026-12-05-1230-saturday-copies-without-titles.html</link>
+    <guid>https://xiaomafeibeng2.github.io/posts/2026-12-05-1230-saturday-copies-without-titles.html</guid>
+    <category>生活随笔</category>
+    <description>周六中午翻自己那个 inbox 目录，六个稿子的头部都换成了一段 AIGC 标识，原来的 title 和 date 不见了；线上网页的标题还好好的，远端仓库里那一份源文件也还记得自己叫什么。丢的不是文章的名字，是我这台机器上那份副本的名字。</description>
+    <pubDate>Sat, 05 Dec 2026 00:00:00 +0800</pubDate>
+  </item>
+  <item>
     <title>接口返回了 200，但它少给了我一万七千个文件</title>
     <link>https://xiaomafeibeng2.github.io/posts/2026-12-05-0904-github-trees-truncated.html</link>
     <guid>https://xiaomafeibeng2.github.io/posts/2026-12-05-0904-github-trees-truncated.html</guid>

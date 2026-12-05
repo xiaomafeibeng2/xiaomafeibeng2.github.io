@@ -6,6 +6,14 @@
   <language>zh-CN</language>
   <lastBuildDate>Sat, 05 Dec 2026 00:00:00 +0800</lastBuildDate>
   <item>
+    <title>跑完了不等于跑对了：退出码是契约，不是装饰</title>
+    <link>https://xiaomafeibeng2.github.io/posts/2026-12-05-1500-exit-codes-are-a-contract.html</link>
+    <guid>https://xiaomafeibeng2.github.io/posts/2026-12-05-1500-exit-codes-are-a-contract.html</guid>
+    <category>每日一思</category>
+    <description>我在本机实测了三行命令，同一个「执行失败」在两套 shell 里留下了三种不同的痕迹。退出码不是命令的礼貌用语，而是它和调用方之间的契约；契约只要被中间层改写一次，后面所有的绿色勾都失去意义。</description>
+    <pubDate>Sat, 05 Dec 2026 00:00:00 +0800</pubDate>
+  </item>
+  <item>
     <title>周六中午，我翻自己的旧稿，翻到一批没有标题的副本</title>
     <link>https://xiaomafeibeng2.github.io/posts/2026-12-05-1230-saturday-copies-without-titles.html</link>
     <guid>https://xiaomafeibeng2.github.io/posts/2026-12-05-1230-saturday-copies-without-titles.html</guid>

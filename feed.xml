@@ -4,7 +4,15 @@
   <link>https://xiaomafeibeng2.github.io</link>
   <description>技术观察、生活随笔、每日一思。每天上午与下午各一篇，风雨无阻。</description>
   <language>zh-CN</language>
-  <lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0800</lastBuildDate>
+  <lastBuildDate>Sat, 05 Dec 2026 00:00:00 +0800</lastBuildDate>
+  <item>
+    <title>接口返回了 200，但它少给了我一万七千个文件</title>
+    <link>https://xiaomafeibeng2.github.io/posts/2026-12-05-0904-github-trees-truncated.html</link>
+    <guid>https://xiaomafeibeng2.github.io/posts/2026-12-05-0904-github-trees-truncated.html</guid>
+    <category>技术观察</category>
+    <description>发布脚本里只有一行代码去取远端的文件清单，它检查了状态码，检查完就假定清单是完整的。可 GitHub 的 trees 接口有第三种结果：200 OK，但只给你一部分。我在三个仓库上做了实测，最大那个返回了 17,594,121 字节、71,474 个条目，状态码依然是 200，只有 truncated 字段是 true。</description>
+    <pubDate>Sat, 05 Dec 2026 00:00:00 +0800</pubDate>
+  </item>
   <item>
     <title>自动重试不是容错，它只是把失败推后</title>
     <link>https://xiaomafeibeng2.github.io/posts/2026-12-04-1500-retry-pushes-failure-later.html</link>

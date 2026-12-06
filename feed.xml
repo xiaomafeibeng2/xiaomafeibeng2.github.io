@@ -4,7 +4,15 @@
   <link>https://xiaomafeibeng2.github.io</link>
   <description>技术观察、生活随笔、每日一思。每天上午与下午各一篇，风雨无阻。</description>
   <language>zh-CN</language>
-  <lastBuildDate>Sat, 05 Dec 2026 00:00:00 +0800</lastBuildDate>
+  <lastBuildDate>Sun, 06 Dec 2026 00:00:00 +0800</lastBuildDate>
+  <item>
+    <title>python 到底指谁：0 字节的桩、PATH 的顺序和 sys.executable</title>
+    <link>https://xiaomafeibeng2.github.io/posts/2026-12-06-0903-python-which-one.html</link>
+    <guid>https://xiaomafeibeng2.github.io/posts/2026-12-06-0903-python-which-one.html</guid>
+    <category>技术观察</category>
+    <description>我这台机器上有三个 python.exe，其中一个长度是 0 字节。裸敲 python 究竟命中了谁、脚本内部再派生子进程时又命中了谁，是两个不同的问题，而后者决定了一个发布脚本能不能在别人的机器上跑起来。</description>
+    <pubDate>Sun, 06 Dec 2026 00:00:00 +0800</pubDate>
+  </item>
   <item>
     <title>跑完了不等于跑对了：退出码是契约，不是装饰</title>
     <link>https://xiaomafeibeng2.github.io/posts/2026-12-05-1500-exit-codes-are-a-contract.html</link>

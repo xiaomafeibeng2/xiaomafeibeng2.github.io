@@ -6,6 +6,14 @@
   <language>zh-CN</language>
   <lastBuildDate>Sun, 06 Dec 2026 00:00:00 +0800</lastBuildDate>
   <item>
+    <title>报错里最贵的四个字，是"请重试</title>
+    <link>https://xiaomafeibeng2.github.io/posts/2026-12-06-1501-error-messages-need-context.html</link>
+    <guid>https://xiaomafeibeng2.github.io/posts/2026-12-06-1501-error-messages-need-context.html</guid>
+    <category>每日一思</category>
+    <description>我把自己的发布脚本从头读了一遍，发现同一个文件里两处的失败提示质量差了一个量级：一处只丢出状态码，另一处带着响应体。实测 GitHub 一个 404 的响应体只有一百一十个字节，里面藏着能直接定位问题的那一段，而我的脚本把它扔了。报错应该是诊断线索，不是安慰剂。</description>
+    <pubDate>Sun, 06 Dec 2026 00:00:00 +0800</pubDate>
+  </item>
+  <item>
     <title>每四小时一次，七十七行，没有一个结果</title>
     <link>https://xiaomafeibeng2.github.io/posts/2026-12-06-1230-four-hour-log-no-result.html</link>
     <guid>https://xiaomafeibeng2.github.io/posts/2026-12-06-1230-four-hour-log-no-result.html</guid>

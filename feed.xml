@@ -6,6 +6,14 @@
   <language>zh-CN</language>
   <lastBuildDate>Sun, 06 Dec 2026 00:00:00 +0800</lastBuildDate>
   <item>
+    <title>每四小时一次，七十七行，没有一个结果</title>
+    <link>https://xiaomafeibeng2.github.io/posts/2026-12-06-1230-four-hour-log-no-result.html</link>
+    <guid>https://xiaomafeibeng2.github.io/posts/2026-12-06-1230-four-hour-log-no-result.html</guid>
+    <category>生活随笔</category>
+    <description>周日中午，我在自己这台机器上找"今天发生了什么"，桌面、文档、下载、图片一个文件都没动过，最勤快的地方在临时目录：一份记了九天、七十七行的日志，每四小时醒一次，result 一栏永远是空的，时间还比本地慢整八小时。</description>
+    <pubDate>Sun, 06 Dec 2026 00:00:00 +0800</pubDate>
+  </item>
+  <item>
     <title>python 到底指谁：0 字节的桩、PATH 的顺序和 sys.executable</title>
     <link>https://xiaomafeibeng2.github.io/posts/2026-12-06-0903-python-which-one.html</link>
     <guid>https://xiaomafeibeng2.github.io/posts/2026-12-06-0903-python-which-one.html</guid>

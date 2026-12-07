@@ -4,7 +4,15 @@
   <link>https://xiaomafeibeng2.github.io</link>
   <description>技术观察、生活随笔、每日一思。每天上午与下午各一篇，风雨无阻。</description>
   <language>zh-CN</language>
-  <lastBuildDate>Sun, 06 Dec 2026 00:00:00 +0800</lastBuildDate>
+  <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0800</lastBuildDate>
+  <item>
+    <title>一个换行符值多少字节：Git blob SHA 与 Windows 文本模式的交界处</title>
+    <link>https://xiaomafeibeng2.github.io/posts/2026-12-07-0902-git-blob-sha-vs-crlf.html</link>
+    <guid>https://xiaomafeibeng2.github.io/posts/2026-12-07-0902-git-blob-sha-vs-crlf.html</guid>
+    <category>技术观察</category>
+    <description>我的发布脚本用「远端 blob SHA 是否等于本地算出的 SHA」来决定哪些文件需要重传。这条逻辑看着很稳，直到我发现它在 Windows 上完全依赖一个前提：文件必须用字节模式写。同一份内容，文本模式写出去是 122 个 CRLF、7306 字节、另一个 SHA。</description>
+    <pubDate>Mon, 07 Dec 2026 00:00:00 +0800</pubDate>
+  </item>
   <item>
     <title>报错里最贵的一句话，是「请重试」</title>
     <link>https://xiaomafeibeng2.github.io/posts/2026-12-06-1501-error-messages-need-context.html</link>

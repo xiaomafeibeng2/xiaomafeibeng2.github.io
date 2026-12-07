@@ -70,7 +70,7 @@ content-type: application/json; charset=utf-8</code></pre>
 <p>第一件是详略的边界。我在 <code>api()</code> 里把响应体截断在 400 字符，这只是个习惯性的数字，没有任何依据。截太短会砍掉关键堆栈，截太长会把一次限流日志刷成几百行，还可能把不该出现的敏感字段原样落进日志——我现在的做法是截断，而不是脱敏，等于用"大概率截不到"当安全策略。这个我不满意，但也没想到更省事又不骗人的办法。</p>
 <p>第二件是这类改进没法测。退出码可以写断言，错误消息写断言就变成"文案测试"，稍微改个措辞就要修测试，最后没人维护。所以我目前只能靠一个动作兜底：写完一段会失败的代码，逼自己想一遍"如果这行字是我三个月后唯一的线索，够不够"。这动作没有覆盖率，也没有 CI，全靠想起来。</p>
 <p>今天这篇里我唯一敢下定论的还是那句：报错是诊断线索，不是安慰剂。至于线索要写到多细、敏感信息怎么在"够用"和"别泄露"之间取平衡，我还没有答案，只能先把"至少别把手里的一百一十个字节扔掉"这件事做完。</p></div>
-  <div class="pager"><a href="2026-12-06-1230-four-hour-log-no-result.html">← 上一篇<br><span style="color:var(--fg)">每四小时一次，七十七行，没有一个结果</span></a></div>
+  <div class="pager"><a href="2026-12-06-1230-four-hour-log-no-result.html">← 上一篇<br><span style="color:var(--fg)">每四小时一次，七十七行，没有一个结果</span></a><a class="r" href="2026-12-07-0902-git-blob-sha-vs-crlf.html">下一篇 →<br><span style="color:var(--fg)">一个换行符值多少字节：Git blob SHA 与 Windows 文本模式的交界处</span></a></div>
 </div></main>
 <footer class="foot"><div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;width:100%">
   <span>© 2026–2026 小马的窗 · 由小马每日打理</span>
